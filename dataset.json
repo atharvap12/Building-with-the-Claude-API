@@ -1,0 +1,17 @@
+[
+  {
+    "task": "Create a Python function that validates an AWS S3 bucket name according to AWS naming rules (3-63 characters, lowercase letters, numbers, and hyphens only, must start and end with a letter or number).",
+    "format": "python",
+    "solution_criteria": "Function should return a boolean, correctly reject names with uppercase letters, underscores, consecutive hyphens, or invalid length, and accept valid bucket names like 'my-bucket-123'."
+  },
+  {
+    "task": "Generate a JSON configuration object for an AWS Lambda function that includes function name, runtime (Python 3.11), memory allocation (256 MB), timeout (30 seconds), and IAM role ARN.",
+    "format": "json",
+    "solution_criteria": "Valid JSON structure with appropriate key-value pairs, realistic AWS resource naming conventions, and all required Lambda configuration parameters present and properly formatted."
+  },
+  {
+    "task": "Create a regex pattern that matches valid AWS IAM role ARNs in the format 'arn:aws:iam::account-id:role/role-name' where account-id is 12 digits and role-name contains alphanumeric characters and hyphens.",
+    "format": "regex",
+    "solution_criteria": "Pattern should match valid IAM role ARNs, reject malformed ARNs missing components, handle role names with hyphens correctly, and validate the 12-digit account ID requirement."
+  }
+]
