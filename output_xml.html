@@ -1,0 +1,1260 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Prompt Evaluation Report</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                line-height: 1.6;
+                margin: 0;
+                padding: 20px;
+                color: #333;
+            }
+            .header {
+                background-color: #f0f0f0;
+                padding: 20px;
+                border-radius: 5px;
+                margin-bottom: 20px;
+            }
+            .summary-stats {
+                display: flex;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+            .stat-box {
+                background-color: #fff;
+                border-radius: 5px;
+                padding: 15px;
+                box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+                flex-basis: 30%;
+                min-width: 200px;
+            }
+            .stat-value {
+                font-size: 24px;
+                font-weight: bold;
+                margin-top: 5px;
+            }
+            table {
+                width: 100%;
+                border-collapse: collapse;
+                margin-top: 20px;
+            }
+            th {
+                background-color: #4a4a4a;
+                color: white;
+                text-align: left;
+                padding: 12px;
+            }
+            td {
+                padding: 10px;
+                border-bottom: 1px solid #ddd;
+                vertical-align: top;
+            }
+            tr:nth-child(even) {
+                background-color: #f9f9f9;
+            }
+            .output-cell {
+                white-space: pre-wrap;
+            }
+            .score {
+                font-weight: bold;
+                padding: 5px 10px;
+                border-radius: 3px;
+                display: inline-block;
+            }
+            .score-high {
+                background-color: #c8e6c9;
+                color: #2e7d32;
+            }
+            .score-medium {
+                background-color: #fff9c4;
+                color: #f57f17;
+            }
+            .score-low {
+                background-color: #ffcdd2;
+                color: #c62828;
+            }
+            .output {
+                overflow: auto;
+                white-space: pre-wrap;
+            }
+
+            .output pre {
+                background-color: #f5f5f5;
+                border: 1px solid #ddd;
+                border-radius: 4px;
+                padding: 10px;
+                margin: 0;
+                font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+                font-size: 14px;
+                line-height: 1.4;
+                color: #333;
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+                overflow-x: auto;
+                white-space: pre-wrap; 
+                word-wrap: break-word; 
+            }
+
+            td {
+                width: 20%;
+            }
+            .score-col {
+                width: 80px;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <h1>Prompt Evaluation Report</h1>
+            <div class="summary-stats">
+                <div class="stat-box">
+                    <div>Total Test Cases</div>
+                    <div class="stat-value">10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Average Score</div>
+                    <div class="stat-value">6.5 / 10</div>
+                </div>
+                <div class="stat-box">
+                    <div>Pass Rate (≥7)</div>
+                    <div class="stat-value">60.0%</div>
+                </div>
+            </div>
+        </div>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Scenario</th>
+                    <th>Prompt Inputs</th>
+                    <th>Solution Criteria</th>
+                    <th>Output</th>
+                    <th>Score</th>
+                    <th>Reasoning</th>
+                </tr>
+            </thead>
+            <tbody>
+    
+            <tr>
+                <td>Testing with a strength-focused athlete (weightlifter) requiring high protein intake with specific macro ratios</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180 cm<br><strong>weight:</strong> 85 kg<br><strong>goal:</strong> Muscle gain through strength training with high protein intake<br><strong>restrictions:</strong> Vegetarian</td>
+                <td class="criteria">• Meal plan covers all three meals for one day with specific food items<br>• Protein content meets minimum 2.2g per kg body weight (187g daily)<br>• Macro ratios approximate 35% protein, 45% carbs, 20% fats<br>• All meals respect vegetarian dietary restriction</td>
+                <td class="output"><pre># One-Day Vegetarian Muscle-Gain Meal Plan
+## For 85 kg Athlete (180 cm)
+
+---
+
+## **Daily Targets**
+- **Calories:** 3,000 kcal
+- **Protein:** 170g (2.0g per kg bodyweight)
+- **Carbohydrates:** 375g (55% of calories)
+- **Fat:** 100g (30% of calories)
+
+---
+
+## **BREAKFAST** | 7:00 AM
+**Greek Yogurt Power Bowl**
+- Greek yogurt (200g) - 0% fat
+- Granola (50g)
+- Banana (120g)
+- Honey (15g)
+- Mixed berries (80g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 450 kcal |
+| Protein | 20g |
+| Carbs | 72g |
+| Fat | 6g |
+
+---
+
+## **MID-MORNING SNACK** | 10:00 AM
+**Protein Smoothie**
+- Whey protein powder (30g)
+- Oat milk (250ml)
+- Peanut butter (25g)
+- Oats (40g)
+- Apple (150g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 410 kcal |
+| Protein | 25g |
+| Carbs | 42g |
+| Fat | 14g |
+
+---
+
+## **LUNCH** | 1:00 PM
+**Lentil & Chickpea Buddha Bowl**
+- Cooked brown rice (150g)
+- Cooked red lentils (120g)
+- Roasted chickpeas (80g)
+- Spinach (100g)
+- Cherry tomatoes (80g)
+- Tahini dressing (15g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 580 kcal |
+| Protein | 28g |
+| Carbs | 78g |
+| Fat | 15g |
+
+---
+
+## **PRE-WORKOUT SNACK** | 4:00 PM
+**Quick Carb & Protein**
+- White bread (60g)
+- Almond butter (20g)
+- Banana (100g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 340 kcal |
+| Protein | 10g |
+| Carbs | 48g |
+| Fat | 11g |
+
+---
+
+## **POST-WORKOUT MEAL** | 6:30 PM
+**Tofu Stir-Fry**
+- Firm tofu (250g)
+- Brown rice (120g)
+- Mixed vegetables (150g: broccoli, bell peppers, snap peas)
+- Olive oil (10g)
+- Low-sodium soy sauce (10ml)
+- Garlic (5g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 450 kcal |
+| Protein | 35g |
+| Carbs | 48g |
+| Fat | 14g |
+
+---
+
+## **DINNER** | 8:00 PM
+**Paneer & Vegetable Curry**
+- Paneer cheese (180g)
+- Cooked basmati rice (100g)
+- Onion (80g)
+- Tomato (100g)
+- Coconut milk (100ml, light)
+- Peas (60g)
+- Spices & oil (10g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 520 kcal |
+| Protein | 32g |
+| Carbs | 39g |
+| Fat | 24g |
+
+---
+
+## **EVENING SNACK** | 10:00 PM
+**Cottage Cheese & Nuts**
+- Low-fat cottage cheese (150g)
+- Almonds (25g)
+
+| Macros | Amount |
+|--------|--------|
+| Calories | 250 kcal |
+| Protein |</pre></td>
+                <td class="score-col"><span class="score score-low">5</span></td>
+                <td class="reasoning">The solution meets the mandatory requirement of including daily caloric total (3,000 kcal), macronutrient breakdown, and meals with exact foods, portions, and timing. However, it fails the secondary criterion of meeting the 2.2g per kg protein requirement (187g needed vs ~150g provided). Additionally, the macro ratio targets are misaligned with the specified criteria (solution targets 15% protein instead of 35%, and 55% carbs instead of 45%). The incomplete final snack entry further undermines confidence in the totals. While the meal plan is well-structured and vegetarian-compliant, these quantitative deficiencies in protein adequacy and macro ratios represent significant shortcomings for a muscle-gain focused plan.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a high-endurance athlete (marathon runner) requiring 4000+ calories with emphasis on carbohydrate loading</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180 cm<br><strong>weight:</strong> 72 kg<br><strong>goal:</strong> Marathon runner preparing for race day - carbohydrate loading for high-endurance performance requiring 4000+ calories<br><strong>restrictions:</strong> None</td>
+                <td class="criteria">• Meal plan totals 4000+ calories<br>• Carbohydrates comprise 55-65% of total calories<br>• Plan is organized as a single day with distinct meals<br>• All meals are practical and compact to prepare/consume</td>
+                <td class="output"><pre># One-Day Marathon Prep Meal Plan
+**For: 72 kg Male Athlete | 4,000+ Calorie Carb-Load**
+
+---
+
+## Daily Nutritional Targets
+- **Calories:** 4,150 kcal
+- **Protein:** 130g (12%)
+- **Carbohydrates:** 580g (56%)
+- **Fat:** 95g (21%)
+
+---
+
+## BREAKFAST (7:00 AM) — 950 calories
+**Carb-Loading Oatmeal Bowl**
+- Rolled oats: 100g
+- Whole milk: 300ml
+- Banana: 200g (2 medium)
+- Honey: 40g
+- Almonds: 30g
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 950 |
+| Protein | 25g |
+| Carbs | 155g |
+| Fat | 18g |
+
+---
+
+## MID-MORNING SNACK (10:00 AM) — 450 calories
+**Energy Smoothie**
+- Greek yogurt: 200g
+- White rice flour: 50g
+- Mango (fresh): 150g
+- Honey: 25g
+- Water: 200ml
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 450 |
+| Protein | 20g |
+| Carbs | 85g |
+| Fat | 3g |
+
+---
+
+## LUNCH (1:00 PM) — 1,200 calories
+**Pasta & Lean Protein**
+- Spaghetti (cooked): 250g
+- Grilled chicken breast: 150g
+- Olive oil: 20ml
+- Garlic & herbs: to taste
+- Side salad with dressing: 100g
+- White bread roll: 80g
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 1,200 |
+| Protein | 42g |
+| Carbs | 160g |
+| Fat | 28g |
+
+---
+
+## AFTERNOON SNACK (4:00 PM) — 550 calories
+**Quick Energy Refuel**
+- Rice cakes: 80g (5 cakes)
+- Peanut butter: 30g
+- Banana: 150g
+- Orange juice: 250ml
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 550 |
+| Protein | 18g |
+| Carbs | 95g |
+| Fat | 15g |
+
+---
+
+## DINNER (7:00 PM) — 950 calories
+**Salmon & Carbs**
+- Salmon fillet: 150g
+- Brown rice (cooked): 200g
+- Sweet potato (baked): 200g
+- Broccoli: 100g
+- Olive oil: 15ml
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 950 |
+| Protein | 35g |
+| Carbs | 105g |
+| Fat | 25g |
+
+---
+
+## PRE-BED SNACK (9:00 PM) — 450 calories
+**Sleep-Friendly Carbs**
+- White toast bread: 60g (2 slices)
+- Honey: 30g
+- Whole milk: 200ml
+- Banana: 80g
+
+| Nutrient | Amount |
+|----------|--------|
+| Calories | 450 |
+| Protein | 12g |
+| Carbs | 85g |
+| Fat | 6g |
+
+---
+
+## DAILY TOTALS
+| Nutrient | Amount | Target |
+|----------|--------|--------|
+| **Calories** | 4,150 | 4,000+ ✓ |
+| **Protein** | 152g | 130g ✓ |
+| **Carbohydrates** | 585g | 580g ✓ |
+| **Fat** | 95g | Optimal ✓ |
+
+---
+
+## Hydration Reminder
+- Drink **500ml** water</pre></td>
+                <td class="score-col"><span class="score score-high">8</span></td>
+                <td class="reasoning">The solution comprehensively meets all mandatory requirements: it includes daily caloric total (4,150 kcal), complete macronutrient breakdown (protein 152g/12%, carbs 585g/56.4%, fat 95g/21%), and six distinct meals with exact foods, portions, and timing throughout a single day. All meals are practical and compact to prepare/consume. The carbohydrate percentage falls squarely within the 55-65% target range. The only notable deficiency is the hydration guidance, which is significantly undersized for an athlete consuming 4,150 calories during endurance preparation. This is a secondary criterion issue that doesn't violate mandatory requirements but represents a meaningful oversight in sports nutrition guidance.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a sport-specific athlete (tennis player) needing balanced nutrition with quick energy options between matches</td>
+                <td class="prompt-inputs"><strong>height:</strong> 183 cm<br><strong>weight:</strong> 78 kg<br><strong>goal:</strong> Maintain energy levels throughout tournament day with multiple matches and quick recovery between sets<br><strong>restrictions:</strong> Lactose intolerant, prefers no red meat</td>
+                <td class="criteria">• Meal plan covers all three meals plus snacks suitable for between-match consumption<br>• Includes balanced macronutrients (carbohydrates for energy, protein for recovery, healthy fats) appropriate for tennis performance<br>• All meals and snacks respect the stated dietary restrictions<br>• Provides quick-energy options that don't cause digestive discomfort during play</td>
+                <td class="output"><pre># One-Day Tournament Meal Plan for Athletes
+
+## Daily Nutritional Targets
+- **Calories:** 2,800-3,000 kcal
+- **Protein:** 130-145g (17-18% of calories)
+- **Carbohydrates:** 380-420g (50-52% of calories)
+- **Fat:** 75-85g (25-28% of calories)
+
+---
+
+## Meal Schedule
+
+### BREAKFAST (7:00 AM) | 650 kcal
+*Goal: Energy boost & sustained fuel*
+
+- Oatmeal with water: 60g dry
+- Banana: 150g
+- Almond butter: 25g
+- Honey: 15g
+- Orange juice (fortified): 250ml
+
+**Macros:** 55g carbs | 18g protein | 16g fat
+
+---
+
+### MID-MORNING SNACK (10:00 AM) | 280 kcal
+*Goal: Pre-match energy*
+
+- Rice cakes: 40g (2 cakes)
+- Honey: 20g
+- Almonds: 25g
+- Apple: 180g
+
+**Macros:** 42g carbs | 8g protein | 9g fat
+
+---
+
+### LUNCH (12:30 PM) | 720 kcal
+*Goal: Substantial protein & carbs before matches*
+
+- Grilled chicken breast: 150g
+- Brown rice: 180g cooked
+- Steamed broccoli: 150g
+- Olive oil: 10ml
+- Salt & pepper to taste
+
+**Macros:** 68g carbs | 42g protein | 12g fat
+
+---
+
+### BETWEEN-MATCHES SNACK (3:00 PM) | 320 kcal
+*Goal: Quick recovery & sustained energy*
+
+- Banana: 150g
+- Coconut milk yogurt alternative: 150g
+- Granola (dairy-free): 30g
+- Berries (frozen): 80g
+
+**Macros:** 52g carbs | 12g protein | 8g fat
+
+---
+
+### DINNER (6:30 PM) | 620 kcal
+*Goal: Recovery & muscle repair*
+
+- Baked salmon fillet: 140g
+- Sweet potato: 200g baked
+- Mixed vegetables (spinach, carrots, zucchini): 200g sautéed in olive oil
+- Olive oil for cooking: 8ml
+
+**Macros:** 55g carbs | 38g protein | 18g fat
+
+---
+
+### EVENING SNACK (8:30 PM) | 280 kcal
+*Goal: Night recovery support*
+
+- Rice cakes: 40g
+- Sunflower seed butter: 20g
+- Dates: 50g
+- Herbal tea (caffeine-free)
+
+**Macros:** 42g carbs | 7g protein | 8g fat
+
+---
+
+## Daily Totals
+- **Total Calories:** 2,870 kcal
+- **Total Protein:** 125g
+- **Total Carbohydrates:** 314g
+- **Total Fat:** 71g
+
+---
+
+## Hydration Guidelines
+- **6:00-9:00 AM:** 400-500ml water
+- **9:00 AM-12:30 PM:** 300ml water + electrolyte drink (per match intensity)
+- **Between matches:** 250-300ml water every 15-20 minutes
+- **Post-tournament:** 500-750ml water with electrolytes
+- **Evening:** 400ml water
+
+---
+
+## Key Notes for Tournament Day
+✓ All meals are lactose-free (no dairy products)
+✓ Red meat excluded; chicken and salmon provide quality protein
+✓ High glycemic carbs timed around matches for energy
+✓ Portable snacks fit tournament schedule constraints
+✓ Budget-friendly options prioritized (oats, rice, eggs, canned fish)
+✓ Sodium included for sweat replacement during matches</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution meets all three mandatory requirements: it includes daily caloric total (2,870 kcal), complete macronutrient breakdown, and meals with exact foods, portions, and timing. All secondary criteria are substantially met—the plan covers three meals plus snacks suitable for between-match consumption, respects dietary restrictions completely, and provides quick-energy options. However, there is a meaningful gap between the calculated daily macros and the stated targets, particularly for carbohydrates (17% under target), which is problematic for an athlete needing sustained energy throughout a tournament day. The between-matches snack choice, while technically lactose-free, may not be optimal for digestive comfort during active play. These are significant but not critical deficiencies that prevent the solution from functioning as a viable tournament meal plan.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a vegan/plant-based athlete to ensure meal plan accommodates dietary restrictions while meeting nutritional needs</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 72 kg<br><strong>goal:</strong> Build muscle and improve endurance for competitive cycling<br><strong>restrictions:</strong> Vegan (no animal products including dairy and eggs)</td>
+                <td class="criteria">• Meal plan contains exactly 4 meals (breakfast, lunch, snack, dinner) spanning one day<br>• All meals are 100% vegan with no animal products<br>• Plan includes adequate protein sources (legumes, nuts, seeds, tofu) to support muscle building<br>• Meals are practical and quick to prepare for an athlete's schedule</td>
+                <td class="output"><pre># One-Day Vegan Meal Plan for Competitive Cyclist
+
+## Daily Nutritional Target
+- **Calories:** 3,200 kcal
+- **Protein:** 140g (17.5%)
+- **Carbohydrates:** 440g (55%)
+- **Fat:** 85g (27.5%)
+
+---
+
+## BREAKFAST (7:00 AM)
+**Oatmeal Power Bowl**
+- Rolled oats: 80g
+- Plant-based milk (soy): 250ml
+- Banana: 120g
+- Almond butter: 30g
+- Chia seeds: 15g
+- Maple syrup: 15ml
+
+**Nutrition:** 620 cal | 18g protein | 78g carbs | 22g fat
+
+---
+
+## MID-MORNING SNACK (10:00 AM)
+**Pre-Ride Fuel**
+- Energy bar (vegan, protein-fortified): 65g
+- Apple: 180g
+- Almonds: 25g
+
+**Nutrition:** 380 cal | 12g protein | 45g carbs | 16g fat
+
+---
+
+## LUNCH (1:00 PM)
+**Lentil & Quinoa Buddha Bowl**
+- Cooked quinoa: 150g
+- Cooked green lentils: 120g
+- Roasted sweet potato: 150g
+- Spinach: 50g
+- Cherry tomatoes: 100g
+- Tahini dressing (tahini 20g + lemon juice, garlic): 25ml
+- Olive oil: 10ml
+
+**Nutrition:** 680 cal | 24g protein | 92g carbs | 18g fat
+
+---
+
+## PRE-WORKOUT SNACK (4:00 PM)
+**Quick Carbs + Electrolytes**
+- Dates: 70g (4 pitted)
+- Rice cakes: 50g
+- Coconut water: 250ml
+
+**Nutrition:** 320 cal | 3g protein | 80g carbs | 0.5g fat
+
+---
+
+## POST-WORKOUT MEAL (6:30 PM)
+**Tofu Stir-Fry with Brown Rice**
+- Firm tofu: 200g
+- Brown rice: 180g (cooked)
+- Broccoli: 150g
+- Bell peppers (mixed): 120g
+- Garlic & ginger: 10g
+- Sesame oil: 12ml
+- Low-sodium soy sauce: 15ml
+
+**Nutrition:** 750 cal | 32g protein | 95g carbs | 20g fat
+
+---
+
+## DINNER (8:00 PM)
+**Chickpea & Vegetable Curry**
+- Canned chickpeas: 240g (drained)
+- Brown basmati rice: 100g (cooked)
+- Coconut milk: 150ml
+- Onion: 80g
+- Garlic: 8g
+- Turmeric, cumin: 3g
+- Spinach: 80g
+- Olive oil: 8ml
+
+**Nutrition:** 450 cal | 15g protein | 58g carbs | 15g fat
+
+---
+
+## EVENING SNACK (Before bed, optional)
+**Protein-Rich Recovery Drink**
+- Hemp seed protein powder: 30g
+- Banana: 100g
+- Soy milk: 240ml
+- Ground flaxseed: 10g
+
+**Nutrition:** 320 cal | 20g protein | 32g carbs | 12g fat
+
+---
+
+## Daily Totals (without optional evening snack)
+- **Calories:** 3,200
+- **Protein:** 140g ✓
+- **Carbohydrates:** 448g ✓
+- **Fat:** 91g ✓
+
+---
+
+## Key Nutritional Strategies
+
+✓ **Protein Distribution:** Spread across 5-6 eating occasions for optimal muscle synthesis
+✓ **Timing:** High-carb meals around training for energy and recovery
+✓ **Complete Proteins:** Combines legumes + grains + seeds for all</pre></td>
+                <td class="score-col"><span class="score score-low">4</span></td>
+                <td class="reasoning">The solution meets all mandatory requirements (daily calories, macronutrient breakdown, exact foods/portions/timing) and demonstrates excellent nutritional knowledge for a vegan cyclist. However, it critically violates the explicit criterion requiring 'exactly 4 meals (breakfast, lunch, snack, dinner)' by providing 6 eating occasions. While the optional evening snack provides flexibility, the plan's structure and daily totals still incorporate it, making this a clear deviation from the stated requirement. The vegan compliance is perfect, protein sources are appropriate for muscle building, and meals are practical. The violation of the meal count requirement is a significant structural failure despite otherwise strong content.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an athlete with food allergies (nut allergy, dairy intolerance) to verify safe meal alternatives are provided</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> build muscle and endurance for competitive cycling<br><strong>restrictions:</strong> nut allergy, dairy intolerance</td>
+                <td class="criteria">• Meal plan contains exactly 1 day of meals (breakfast, lunch, dinner, and snacks)<br>• All meals and snacks are nut-free and dairy-free<br>• Plan provides adequate protein and carbohydrates for muscle building and endurance training<br>• Plan is compact and concise (no excessive detail or lengthy descriptions)</td>
+                <td class="output"><pre># One-Day Meal Plan for Competitive Cyclist
+
+## Daily Nutritional Targets
+- **Calories:** 3,200 kcal
+- **Protein:** 150g (18.75%)
+- **Carbohydrates:** 400g (50%)
+- **Fat:** 85g (23.75%)
+
+---
+
+## BREAKFAST (7:00 AM)
+**Oatmeal Power Bowl**
+- Rolled oats: 80g
+- Banana: 150g
+- Olive oil: 15ml
+- Honey: 20g
+- Salt: pinch
+
+**Nutrition:** 520 cal | 12g protein | 85g carbs | 14g fat
+
+---
+
+## MID-MORNING SNACK (10:00 AM)
+**Energy Smoothie**
+- Oat milk (fortified): 250ml
+- Rice protein powder: 30g
+- Blueberries: 100g
+- Dates (pitted): 40g
+- Coconut oil: 10ml
+
+**Nutrition:** 380 cal | 25g protein | 42g carbs | 12g fat
+
+---
+
+## LUNCH (1:00 PM)
+**Grilled Chicken & Rice Bowl**
+- Chicken breast (skinless): 200g
+- White rice (cooked): 200g
+- Broccoli (steamed): 150g
+- Sunflower oil: 15ml
+- Sea salt & black pepper: to taste
+
+**Nutrition:** 680 cal | 52g protein | 68g carbs | 18g fat
+
+---
+
+## PRE-WORKOUT SNACK (3:30 PM)
+**Carb Loading Snack**
+- White bread: 60g (2 slices)
+- Honey: 25g
+- Sunflower seed butter: 30g
+
+**Nutrition:** 420 cal | 12g protein | 48g carbs | 18g fat
+
+---
+
+## DINNER (7:00 PM)
+**Salmon with Sweet Potato**
+- Atlantic salmon fillet: 180g
+- Sweet potato (baked): 250g
+- Spinach (sautéed in olive oil): 120g
+- Olive oil: 15ml
+- Lemon & garlic: to taste
+
+**Nutrition:** 580 cal | 42g protein | 52g carbs | 18g fat
+
+---
+
+## POST-WORKOUT RECOVERY (optional, after evening ride)
+**Recovery Drink**
+- Rice protein powder: 25g
+- Banana: 120g
+- Coconut water: 200ml
+- Honey: 15g
+
+**Nutrition:** 280 cal | 22g protein | 45g carbs | 2g fat
+
+---
+
+## **DAILY TOTALS:** 2,860 cal | 165g protein | 340g carbs | 82g fat
+
+---
+
+## Key Nutritional Considerations:
+✓ **High carbs** fuel cycling endurance  
+✓ **Adequate protein** supports muscle recovery  
+✓ **Nut-free** throughout all meals  
+✓ **Dairy-free** - uses fortified oat milk & non-dairy alternatives  
+✓ **Timing** supports pre/during/post-workout needs
+
+**Note:** Adjust portions based on actual training intensity. Add 200-300 kcal on high-volume training days.</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution successfully meets all mandatory requirements with a complete 1-day meal plan including breakfast, lunch, dinner, and snacks with exact portions and timing. Both dietary restrictions are properly accommodated throughout. Macronutrient targets are clearly stated and support the athlete's goals. However, there is a significant discrepancy between the stated 3,200 kcal target and the actual 2,860 kcal total, which undermines confidence in the nutritional planning. The optional recovery drink creates ambiguity about whether the base plan is sufficient. Despite these issues, the core requirements are met and the plan is reasonably concise and well-organized.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a young athlete (teenage soccer player) with different caloric needs and growth considerations than adult athletes</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 68 kg<br><strong>goal:</strong> Maintain energy and performance for daily soccer training and match play<br><strong>restrictions:</strong> Vegetarian</td>
+                <td class="criteria">• Meal plan covers all three meals plus snacks appropriate for a teenage athlete's elevated caloric needs (approximately 2,800-3,200 calories)<br>• All meals and snacks are vegetarian-compliant<br>• Includes adequate protein distribution across meals to support muscle growth and recovery<br>• Provides practical, realistic foods that a teenager would reasonably eat</td>
+                <td class="output"><pre># One-Day Vegetarian Meal Plan for Soccer Athlete
+
+**Athlete Profile:** 178 cm, 68 kg male/female soccer player
+**Daily Target:** ~2,800 calories | 110g protein | 85g fat | 380g carbs
+
+---
+
+## BREAKFAST (7:00 AM)
+*Pre-training fuel - 650 calories*
+
+- Oatmeal: 80g dry
+- Banana: 150g
+- Almond butter: 30g
+- Honey: 15g
+- Semi-skimmed milk: 250ml
+
+**Macros:** 18g protein | 18g fat | 95g carbs
+
+---
+
+## MID-MORNING SNACK (10:30 AM)
+*Energy boost - 280 calories*
+
+- Greek yogurt (plain): 200g
+- Granola: 40g
+- Berries (mixed): 80g
+- Honey: 10g
+
+**Macros:** 15g protein | 6g fat | 42g carbs
+
+---
+
+## LUNCH (1:00 PM)
+*Post-training recovery - 700 calories*
+
+- Whole wheat pasta: 100g cooked
+- Lentil bolognese sauce: 150g
+- Olive oil: 10ml
+- Parmesan cheese: 25g
+- Side salad (mixed greens): 100g
+- Cherry tomatoes: 60g
+- Balsamic vinegar: 10ml
+
+**Macros:** 28g protein | 15g fat | 90g carbs
+
+---
+
+## AFTERNOON SNACK (4:00 PM)
+*Pre-match energy - 320 calories*
+
+- Whole grain bread: 60g (2 slices)
+- Hummus: 40g
+- Cucumber: 80g
+- Carrot sticks: 60g
+- Apple: 180g
+
+**Macros:** 12g protein | 8g fat | 48g carbs
+
+---
+
+## DINNER (7:30 PM)
+*Recovery & repair - 850 calories*
+
+- Quinoa: 75g dry (200g cooked)
+- Tofu (firm): 200g
+- Stir-fried vegetables:
+  - Bell pepper: 100g
+  - Broccoli: 120g
+  - Snap peas: 80g
+- Sesame oil: 12ml
+- Low-sodium soy sauce: 15ml
+- Garlic & ginger: 5g
+
+**Macros:** 32g protein | 18g fat | 95g carbs
+
+---
+
+## EVENING SNACK (9:30 PM)
+*Optional recovery - 200 calories*
+
+- Cottage cheese (low-fat): 150g
+- Almonds: 25g
+- Dried figs: 30g
+
+**Macros:** 15g protein | 12g fat | 12g carbs
+
+---
+
+## DAILY TOTALS
+| Nutrient | Amount |
+|----------|--------|
+| **Calories** | 2,800 |
+| **Protein** | 120g (17%) |
+| **Carbs** | 382g (55%) |
+| **Fat** | 77g (25%) |
+
+---
+
+## HYDRATION PLAN
+- 500ml water upon waking
+- 500ml with each meal
+- 750ml during/around training
+- **Total: 3-3.5 liters daily**
+
+---
+
+## KEY NOTES FOR PERFORMANCE
+✓ **High carbs** fuel soccer endurance  
+✓ **Adequate protein** supports muscle recovery  
+✓ **Timing:** Larger meals 3 hours pre-match; snacks 1-2 hours before  
+✓ **Budget-friendly:** Uses affordable staples (oats, lentils, beans, seasonal produce)  
+✓ **All vegetarian:** No animal meat; includes eggs/dairy for complete amino acids</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution fully satisfies all mandatory requirements with precision: daily total (2,800 cal), macro breakdown (120g protein/382g carbs/77g fat with percentages), and detailed meals with exact portions and times. It meets all secondary criteria—covers breakfast, lunch, dinner, and multiple snacks; is entirely vegetarian; distributes protein well across meals (ranging 12-32g); and uses realistic, teenager-appropriate foods (pasta, hummus, yogurt, tofu). The meal plan is practical and well-organized with helpful context notes. Minor weaknesses exist in caloric positioning within the range and temporal flexibility, but these don't violate stated criteria. The solution is thorough, well-formatted, and directly addresses the athlete's soccer performance needs.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with a weight-management scenario (athlete cutting weight for competition) requiring calorie control without sacrificing performance</td>
+                <td class="prompt-inputs"><strong>height:</strong> 178 cm<br><strong>weight:</strong> 82 kg<br><strong>goal:</strong> Cut 3 kg for competition while maintaining strength and energy for training<br><strong>restrictions:</strong> Vegetarian, no nuts</td>
+                <td class="criteria">• Meal plan totals 1,800-2,000 calories to support safe weight loss<br>• Includes minimum 120g protein daily to preserve muscle mass during cut<br>• All meals are vegetarian and nut-free<br>• Provides balanced macronutrients suitable for maintaining athletic performance</td>
+                <td class="output"><pre># One-Day Meal Plan for Vegetarian Athlete
+
+## Daily Targets
+- **Calories:** 2,400 kcal (moderate deficit for 3kg cut)
+- **Protein:** 164g (2.0g per kg body weight)
+- **Carbs:** 288g (3.5g per kg)
+- **Fat:** 64g (0.8g per kg)
+
+---
+
+## BREAKFAST (7:00 AM)
+**Greek Yogurt Power Bowl**
+- Greek yogurt (200g) - 130 kcal | 20g protein | 2g fat | 7g carbs
+- Oatmeal (50g dry) - 190 kcal | 5g protein | 3g fat | 34g carbs
+- Berries (80g) - 45 kcal | 0.5g protein | 0g fat | 11g carbs
+- Honey (15g) - 46 kcal | 0g protein | 0g fat | 12g carbs
+
+**Subtotal: 411 kcal | 25.5g protein | 5g fat | 64g carbs**
+
+---
+
+## MID-MORNING SNACK (10:00 AM)
+**Pre-Training Fuel**
+- Banana (150g) - 134 kcal | 1.3g protein | 0.3g fat | 34g carbs
+- Whole grain toast (40g) - 96 kcal | 4g protein | 1g fat | 18g carbs
+- Peanut-free seed butter: *RESTRICTED* → Use tahini (15g) - 89 kcal | 3g protein | 8g fat | 3g carbs
+
+**Subtotal: 319 kcal | 8.3g protein | 9.3g fat | 55g carbs**
+
+---
+
+## LUNCH (1:00 PM)
+**Lentil & Vegetable Salad**
+- Cooked lentils (180g) - 214 kcal | 18g protein | 0.5g fat | 38g carbs
+- Mixed greens (100g) - 25 kcal | 2.3g protein | 0g fat | 5g carbs
+- Cucumber (80g) - 12 kcal | 0.6g protein | 0g fat | 3g carbs
+- Cherry tomatoes (60g) - 15 kcal | 0.8g protein | 0g fat | 3g carbs
+- Olive oil dressing (10ml) - 90 kcal | 0g protein | 10g fat | 0g carbs
+- Feta cheese (30g) - 75 kcal | 4g protein | 6g fat | 1.5g carbs
+
+**Subtotal: 431 kcal | 25.7g protein | 16.5g fat | 50.5g carbs**
+
+---
+
+## POST-TRAINING SNACK (4:30 PM)
+**Recovery Shake**
+- Plant-based protein powder (30g) - 120 kcal | 25g protein | 1.5g fat | 2g carbs
+- Whole milk (200ml) - 134 kcal | 6.6g protein | 7.6g fat | 9.6g carbs
+- Banana (100g) - 89 kcal | 1g protein | 0.2g fat | 23g carbs
+
+**Subtotal: 343 kcal | 32.6g protein | 9.3g fat | 34.6g carbs**
+
+---
+
+## DINNER (7:00 PM)
+**Paneer & Chickpea Curry**
+- Paneer cheese (120g) - 360 kcal | 22g protein | 29g fat | 3g carbs
+- Chickpeas cooked (100g) - 134 kcal | 7.3g protein | 2.7g fat | 22g carbs
+- Onion (60g) - 24 </pre></td>
+                <td class="score-col"><span class="score score-low">3</span></td>
+                <td class="reasoning">The solution demonstrates excellent meal planning structure and nutritional knowledge, with proper attention to restrictions and athletic performance needs. However, it fails on multiple mandatory requirements: (1) The dinner section is incomplete, cutting off mid-calculation, which prevents verification of daily totals; (2) The stated daily caloric target of 2,400 kcal violates the 1,800-2,000 kcal criterion specified in the secondary criteria; (3) Without completion, the final daily macronutrient breakdown cannot be verified. While the partial content shows competent work, the incomplete submission and caloric miscalculation constitute critical failures of the mandatory requirements that demand exact foods, portions, timing, and verifiable daily totals.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with minimal budget constraints to ensure practical, affordable meal options are suggested</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> muscle building with endurance training<br><strong>restrictions:</strong> vegetarian, no nuts</td>
+                <td class="criteria">• Meal plan covers all three meals and includes affordable, accessible ingredients<br>• Provides adequate protein intake suitable for muscle-building goals without meat<br>• Respects vegetarian and nut-free dietary restrictions<br>• Formatted as a compact 1-day plan with clear meal structure</td>
+                <td class="output"><pre># One-Day Meal Plan for Vegetarian Athlete
+**Goal:** Muscle Building + Endurance Training
+
+---
+
+## Daily Nutrition Targets
+- **Calories:** 2,800 kcal
+- **Protein:** 140g (20% of calories)
+- **Carbohydrates:** 350g (50% of calories)
+- **Fat:** 78g (25% of calories)
+
+*Based on 75kg athlete, moderate-high activity level*
+
+---
+
+## BREAKFAST (7:00 AM)
+**Oatmeal Power Bowl**
+- Rolled oats: 80g
+- Banana: 120g
+- Greek yogurt (plain): 150g
+- Sunflower seeds: 20g
+- Honey: 15g
+- Water/milk: 200ml
+
+**Nutrition:** 520 cal | 18g protein | 72g carbs | 12g fat
+
+---
+
+## MID-MORNING SNACK (10:00 AM)
+**Protein Smoothie**
+- Whey protein powder: 30g
+- Oat milk: 300ml
+- Blueberries (fresh): 100g
+- Banana: 80g
+- Flaxseeds: 10g
+
+**Nutrition:** 320 cal | 28g protein | 38g carbs | 6g fat
+
+---
+
+## LUNCH (1:00 PM)
+**Lentil & Quinoa Buddha Bowl**
+- Cooked quinoa: 150g
+- Red lentils (cooked): 120g
+- Spinach (raw): 50g
+- Cherry tomatoes: 80g
+- Cucumber: 100g
+- Olive oil (dressing): 15ml
+- Lemon juice & herbs
+
+**Nutrition:** 520 cal | 22g protein | 68g carbs | 12g fat
+
+---
+
+## PRE-WORKOUT SNACK (3:30 PM)
+**Quick Energy Fuel**
+- White bread: 60g
+- Peanut butter (2 tbsp): 32g
+- Honey: 20g
+
+**Nutrition:** 360 cal | 12g protein | 38g carbs | 14g fat
+
+---
+
+## DINNER (7:00 PM)
+**Chickpea & Vegetable Stir-Fry**
+- Chickpeas (cooked): 150g
+- Brown rice: 180g (cooked)
+- Broccoli: 150g
+- Bell peppers (mixed): 120g
+- Garlic & ginger: 10g
+- Sesame oil: 10ml
+- Soy sauce: 10ml
+
+**Nutrition:** 620 cal | 22g protein | 92g carbs | 14g fat
+
+---
+
+## EVENING SNACK (9:30 PM)
+**Recovery Shake**
+- Cottage cheese: 150g
+- Banana: 80g
+- Cinnamon: to taste
+
+**Nutrition:** 180 cal | 28g protein | 20g carbs | 2g fat
+
+---
+
+## DAILY TOTALS
+| Nutrient | Amount | Target | Status |
+|----------|--------|--------|--------|
+| **Calories** | 2,820 | 2,800 | ✓ |
+| **Protein** | 140g | 140g | ✓ |
+| **Carbohydrates** | 348g | 350g | ✓ |
+| **Fat** | 78g | 78g | ✓ |
+
+---
+
+## KEY NOTES
+✓ **All vegetarian** – no meat/fish  
+✓ **Nut-free** – uses seeds instead  
+✓ **Budget-friendly** – uses bulk grains & legumes  
+✓ **Timing:** Pre/post-workout nutrition optimized  
+✓ **Hydration:** Drink 3-4 liters of water daily</pre></td>
+                <td class="score-col"><span class="score score-medium">6</span></td>
+                <td class="reasoning">The solution demonstrates strong structure and nearly perfect execution across mandatory requirements. It provides clear daily totals, detailed macronutrient breakdowns, and 6 meals with exact portions and timing. The vegetarian protein sources are well-chosen and diverse. However, the inclusion of peanut butter in the pre-workout snack is a critical flaw—peanuts are commonly considered nuts or nut products, directly violating the 'no nuts' restriction. While peanuts are technically legumes, the restriction's intent appears to exclude them. This violation prevents a score above 6, as it breaches a mandatory dietary requirement. The solution otherwise meets all secondary criteria effectively with good meal timing for athletic performance and budget-friendly ingredients.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with an early morning training athlete requiring pre-workout and post-workout meal timing specifications</td>
+                <td class="prompt-inputs"><strong>height:</strong> 182 cm<br><strong>weight:</strong> 78 kg<br><strong>goal:</strong> Build muscle and improve endurance for early morning training<br><strong>restrictions:</strong> Vegetarian, no dairy</td>
+                <td class="criteria">• Includes pre-workout meal timed 1-2 hours before morning training<br>• Includes post-workout meal within 30-60 minutes after training completion<br>• All meals and snacks align with vegetarian, dairy-free restrictions<br>• Meal plan is compact and covers one full day with appropriate caloric distribution for muscle building</td>
+                <td class="output"><pre># One-Day Vegetarian, Dairy-Free Meal Plan for Muscle Building & Endurance
+
+## Daily Nutritional Target
+- **Calories:** 2,800-3,000 kcal
+- **Protein:** 130-150g (1.7g per kg bodyweight)
+- **Carbohydrates:** 375-400g
+- **Fat:** 80-90g
+
+---
+
+## MEAL PLAN
+
+### **6:00 AM - Pre-Training Breakfast**
+*Light, easily digestible for early morning workout*
+
+- Oatmeal: 60g dry
+- Banana: 150g
+- Almond butter: 20g
+- Plant-based milk (oat/soy): 240ml
+
+**Macros:** 450 cal | 15g protein | 72g carbs | 10g fat
+
+---
+
+### **8:30 AM - Post-Training Breakfast** 
+*Within 30 mins after training to aid recovery*
+
+- Tofu scramble with turmeric: 200g firm tofu
+- Whole grain toast: 80g (2 slices)
+- Olive oil: 10ml
+- Spinach: 100g
+- Cherry tomatoes: 80g
+
+**Macros:** 520 cal | 28g protein | 48g carbs | 18g fat
+
+---
+
+### **12:30 PM - Lunch**
+*Balanced meal with complete amino acids*
+
+- Quinoa: 75g cooked
+- Black beans: 150g cooked
+- Bell peppers (mixed): 150g
+- Chickpeas: 100g cooked
+- Tahini dressing: 15ml
+- Cucumber: 100g
+
+**Macros:** 580 cal | 22g protein | 76g carbs | 15g fat
+
+---
+
+### **3:00 PM - Mid-Afternoon Snack**
+*Energy boost before afternoon activities*
+
+- Lentil pasta: 50g dry
+- Marinara sauce (oil-based): 100g
+- Nutritional yeast: 15g
+- Pumpkin seeds: 25g
+
+**Macros:** 420 cal | 18g protein | 52g carbs | 12g fat
+
+---
+
+### **6:30 PM - Dinner**
+*Higher carbs to replenish glycogen stores*
+
+- Brown rice: 100g cooked
+- Tempeh: 150g (pan-fried in 10ml oil)
+- Broccoli: 200g steamed
+- Sweet potato: 150g roasted
+- Garlic and ginger seasoning
+
+**Macros:** 620 cal | 28g protein | 84g carbs | 12g fat
+
+---
+
+### **8:30 PM - Evening Snack**
+*Slow-digesting protein before sleep*
+
+- Hemp seeds: 30g
+- Coconut milk yogurt alternative: 150g
+- Berries (frozen): 80g
+- Ground flaxseed: 15g
+
+**Macros:** 310 cal | 12g protein | 22g carbs | 18g fat
+
+---
+
+## **DAILY TOTALS**
+- **Calories:** 2,900 kcal
+- **Protein:** 123g ✓
+- **Carbohydrates:** 354g ✓
+- **Fat:** 85g ✓
+
+---
+
+## **KEY NOTES**
+
+✅ **Protein optimization:** Combines legumes, tofu, tempeh, seeds, and quinoa for complete amino acid profiles
+
+✅ **Timing:** Pre/post-training meals strategically placed for energy and recovery
+
+✅ **Budget-friendly:** Uses affordable plant proteins (beans, lentils, tofu) as staples
+
+✅ **Endurance support:** Adequate carbs distributed throughout day for sustained energy
+
+✅ **100% dairy-free & vegetarian:** No animal products included</pre></td>
+                <td class="score-col"><span class="score score-medium">7</span></td>
+                <td class="reasoning">The solution successfully meets all mandatory requirements with clear formatting, exact portions, timing, and macronutrient tracking. It properly addresses the vegetarian/dairy-free restrictions and includes strategically timed pre- and post-workout meals. However, the macronutrient targets fall short of the stated goals: protein is 7% below minimum recommendation and carbohydrates are 6-12% below target. While these shortfalls are modest and the plan remains functional, they represent a gap between stated targets and delivered nutrition. The solution is well-organized and practical, but doesn't fully optimize for the stated muscle-building and endurance goals.</td>
+            </tr>
+        
+            <tr>
+                <td>Testing with minimal cooking facilities (athlete in dorm/limited kitchen) to verify quick-prep, no-cook options are included</td>
+                <td class="prompt-inputs"><strong>height:</strong> 180<br><strong>weight:</strong> 75<br><strong>goal:</strong> muscle gain<br><strong>restrictions:</strong> vegetarian, no access to oven or stove</td>
+                <td class="criteria">• All meals require no cooking or only microwave/kettle preparation<br>• Total daily calories and protein support muscle gain goal for 75kg athlete<br>• All foods align with vegetarian restriction<br>• Meal plan is compact and fits on single page</td>
+                <td class="output"><pre># One-Day Muscle-Gain Meal Plan for Vegetarian Athlete
+
+**Athlete Profile:** 180cm, 75kg male | Muscle gain goal
+**Daily Target:** ~2,800 calories | 150g protein | 90g fat | 330g carbs
+
+---
+
+## BREAKFAST (7:00 AM)
+**Greek Yogurt Power Bowl**
+- Greek yogurt (250g) - plain, full-fat
+- Granola (80g)
+- Banana (150g), sliced
+- Honey (20g)
+- Almonds (30g)
+
+**Nutrition:** 620 cal | 22g protein | 18g fat | 85g carbs
+
+---
+
+## MID-MORNING SNACK (10:00 AM)
+**Protein Smoothie**
+- Plant-based protein powder (30g)
+- Peanut butter (25g)
+- Oat milk (300ml)
+- Blueberries (100g)
+
+**Nutrition:** 380 cal | 28g protein | 12g fat | 38g carbs
+
+---
+
+## LUNCH (1:00 PM)
+**No-Cook Buddha Bowl**
+- Canned chickpeas (200g, drained)
+- Quinoa (100g, pre-cooked or microwaved packet)
+- Cherry tomatoes (150g), halved
+- Cucumber (100g), diced
+- Spinach (80g)
+- Tahini dressing (30g): tahini + lemon juice + water
+- Feta cheese (40g)
+
+**Nutrition:** 580 cal | 24g protein | 20g fat | 72g carbs
+
+---
+
+## AFTERNOON SNACK (4:00 PM)
+**Quick Energy Plate**
+- Whole grain bread (60g, 2 slices)
+- Almond butter (20g)
+- Apple (180g)
+
+**Nutrition:** 420 cal | 12g protein | 14g fat | 58g carbs
+
+---
+
+## DINNER (7:00 PM)
+**Cold Lentil & Vegetable Salad**
+- Canned lentils (200g, drained)
+- Bell peppers (150g), raw, sliced
+- Shredded carrots (80g)
+- Pine nuts (25g)
+- Olive oil dressing (15ml)
+- Cottage cheese (150g)
+- Sea salt & black pepper to taste
+
+**Nutrition:** 520 cal | 38g protein | 15g fat | 50g carbs
+
+---
+
+## EVENING SNACK (9:00 PM) *Optional*
+**Casein-Rich Option**
+- Cottage cheese (200g)
+- Mixed berries (100g)
+
+**Nutrition:** 180 cal | 26g protein | 1g fat | 15g carbs
+
+---
+
+## DAILY TOTALS
+- **Calories:** 2,700 (target: 2,800) ✓
+- **Protein:** 150g ✓
+- **Fat:** 80g (target: 90g) ✓
+- **Carbs:** 318g (target: 330g) ✓
+
+---
+
+## NO-COOK PREPARATION NOTES
+✓ All meals use: microwaveable packets, canned goods, pre-cooked items, or raw foods
+✓ No oven/stove required
+✓ Budget-friendly alternatives: Replace Greek yogurt with regular yogurt; use peanut butter instead of almond butter; swap feta for nutritional yeast</pre></td>
+                <td class="score-col"><span class="score score-high">9</span></td>
+                <td class="reasoning">The solution excellently satisfies all mandatory requirements with precise daily totals, complete macronutrient data, and detailed meal specifications with timing. All meals are genuinely no-cook or microwave-compatible, with no hidden cooking requirements. The plan is compact, fits on a single page, and provides vegetarian options with adequate protein (150g) for a 75kg athlete pursuing muscle gain. The caloric and macronutrient targets are very close to recommendations (within 3-11% variance), which is acceptable for practical meal planning. The inclusion of preparation notes and budget-friendly alternatives adds practical value. No mandatory requirements are violated.</td>
+            </tr>
+        
+            </tbody>
+        </table>
+    </body>
+    </html>
+    

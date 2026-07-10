@@ -1,0 +1,88 @@
+[
+  {
+    "output": "\n[\n  \"Protein folding mechanisms\",\n  \"Structural changes\",\n  \"Thermal stress\"\n]\n",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "This study examines protein folding mechanisms. We observed structural changes under thermal stress."
+      },
+      "solution_criteria": [
+        "Extracts all identifiable topics from the sparse passage",
+        "Returns output as a valid JSON array of strings",
+        "Produces reasonable topic labels despite minimal contextual information"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a short, sparse passage with minimal content to verify the prompt handles edge cases and produces reasonable output even with limited information"
+    },
+    "score": 8,
+    "reasoning": "The solution meets both mandatory requirements: it returns a valid JSON array of strings containing only topics from the passage with no additional commentary. The three extracted topics are all present in the source text and appropriately labeled. However, the extraction is somewhat incomplete. 'Protein' is a core subject mentioned in the first sentence that could reasonably be extracted as its own topic, separate from 'protein folding mechanisms.' The solution demonstrates good judgment in topic selection but misses an opportunity for more comprehensive coverage of identifiable topics. This represents a minor deficiency in the secondary criterion of extracting 'all identifiable topics,' though the core topics are captured."
+  },
+  {
+    "output": "\n[\n  \"Chronic stress\",\n  \"Cortisol patterns\",\n  \"Diurnal rhythms\",\n  \"Neuroendocrine function\",\n  \"Social isolation\",\n  \"Interpersonal factors\",\n  \"Physical activity\",\n  \"Circadian rhythms\",\n  \"Stress management interventions\",\n  \"Biological dimensions of stress\",\n  \"Social dimensions of stress\",\n  \"Therapeutic interventions\",\n  \"Symptom reduction\"\n]\n",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The study examined how patients with chronic stress exhibited altered cortisol patterns throughout the day, with flattened diurnal rhythms compared to control groups. Interestingly, those who reported higher social isolation showed more pronounced dysregulation, suggesting that interpersonal factors may modulate neuroendocrine function. Additionally, participants who engaged in regular physical activity demonstrated partial restoration of normal circadian patterns, though the mechanism remains unclear. These findings imply that stress management interventions targeting both biological and social dimensions could provide therapeutic benefits beyond simple symptom reduction."
+      },
+      "solution_criteria": [
+        "Extracts explicit topics (cortisol patterns, diurnal rhythms, social isolation, physical activity)",
+        "Identifies implicit/inferred conceptual topics (neuroendocrine regulation, circadian biology, stress-related pathophysiology, psychosocial factors in health)",
+        "Demonstrates depth beyond surface-level keyword extraction by recognizing underlying themes of mind-body interaction and multifactorial disease mechanisms"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a passage containing implicit/subtle topics that require inference rather than explicit topic mentions, to evaluate whether the prompt extracts only surface-level or deeper conceptual topics"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings containing only topics from the passage with no additional commentary. It successfully extracts explicit topics (cortisol patterns, social isolation, physical activity) and identifies implicit conceptual themes (neuroendocrine function, circadian biology, psychosocial factors). The solution demonstrates depth by recognizing the mind-body interaction theme and multifactorial mechanisms. Minor weaknesses include slight over-interpretation in a few topic phrasings and minor redundancy, but these do not violate core requirements and represent only marginal deviations from optimal extraction."
+  },
+  {
+    "output": "\n[\n  \"CRISPR-Cas9 gene editing\",\n  \"Hemophilia B treatment\",\n  \"Ex vivo hepatocyte modification\",\n  \"Autologous transplantation\",\n  \"sgRNA design optimization\",\n  \"Machine learning algorithms\",\n  \"Off-target cleavage events\",\n  \"HDR-mediated homology-directed repair\",\n  \"TP53 inhibition\",\n  \"NGS-based deep sequencing\",\n  \"Cell population analysis\",\n  \"Mosaicism\",\n  \"Immunogenicity profiling\",\n  \"Anti-Cas9 antibody production\",\n  \"AAV-delivered CRISPR systems\",\n  \"Factor replacement therapies\",\n  \"Inherited coagulation disorders\",\n  \"Gene therapy\",\n  \"Therapeutic outcomes\"\n]\n",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent advances in CRISPR-Cas9 gene editing have demonstrated significant efficacy in treating hemophilia B through ex vivo hepatocyte modification and subsequent autologous transplantation. The sgRNA design optimization utilizing machine learning algorithms has reduced off-target cleavage events by 94%, while HDR-mediated homology-directed repair pathways show improved integration efficiency when combined with transient TP53 inhibition. Furthermore, NGS-based deep sequencing analysis of edited cell populations reveals minimal mosaicism, and comprehensive immunogenicity profiling indicates negligible anti-Cas9 antibody production in treated patients. These findings suggest that AAV-delivered CRISPR systems may circumvent traditional limitations associated with conventional factor replacement therapies and provide durable therapeutic outcomes in inherited coagulation disorders."
+      },
+      "solution_criteria": [
+        "Extracts all domain-specific acronyms and technical terms as valid topics (e.g., CRISPR-Cas9, sgRNA, HDR, TP53, NGS, AAV)",
+        "Identifies broader scientific concepts alongside specialized terminology (e.g., gene editing, hepatocyte modification, immunogenicity)",
+        "Returns output as a JSON array of strings with no duplicates"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a highly technical passage featuring domain-specific jargon and acronyms to ensure specialized terminology is correctly identified as topics rather than dismissed as noise"
+    },
+    "score": 8,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings containing only topics from the passage with no duplicates and no extraneous commentary. It successfully extracts all major domain-specific acronyms and technical terms as specified in the criteria. The inclusion of 'Gene therapy' and 'Therapeutic outcomes' represents a minor deviation from strict passage extraction, as these are inferred rather than explicitly stated, though they are reasonable topical inferences. The solution demonstrates strong coverage of both specialized terminology and broader scientific concepts. These minor issues do not violate mandatory requirements but represent slight over-interpretation of the source material."
+  },
+  {
+    "output": "\n[\n  \"Cognitive neuroscience\",\n  \"Literary interpretation\",\n  \"Neuroimaging studies\",\n  \"Narrative fiction\",\n  \"Theory of mind\",\n  \"Emotional processing\",\n  \"Social cognition\",\n  \"Digital humanities\",\n  \"Computational text analysis\",\n  \"Narrative structures\",\n  \"Character development\",\n  \"Plot progression\",\n  \"Reader engagement\",\n  \"Educational policy\",\n  \"Neuroscience-informed pedagogy\",\n  \"Literature-based curricula\",\n  \"Empathy development\",\n  \"Critical thinking skills\",\n  \"Socioeconomic disadvantage\"\n]\n",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "Recent interdisciplinary research has illuminated the complex interplay between cognitive neuroscience and literary interpretation. Neuroimaging studies reveal that reading narrative fiction activates neural regions associated with theory of mind and emotional processing, suggesting that aesthetic engagement with literature engages social cognition mechanisms evolved for understanding other minds. Simultaneously, digital humanities scholars have developed computational methods to analyze narrative structures across large textual corpora, identifying patterns in character development and plot progression that correlate with reader engagement metrics. Furthermore, this convergence has implications for educational policy, as neuroscience-informed pedagogy suggests that literature-based curricula enhance empathy development and critical thinking skills in adolescents, particularly in socioeconomically disadvantaged communities where access to diverse texts remains limited."
+      },
+      "solution_criteria": [
+        "Extracts all major topics without omissions (cognitive neuroscience, literary interpretation, neural imaging, narrative fiction, theory of mind, digital humanities, computational analysis, educational policy, pedagogy, empathy development)",
+        "Avoids duplicating overlapping concepts while maintaining distinct topic entries",
+        "Returns output as a valid JSON array of strings"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with interdisciplinary passage containing multiple overlapping topics from humanities, science, and social studies to verify accurate topic segmentation"
+    },
+    "score": 9,
+    "reasoning": "The solution meets all mandatory requirements: it is a valid JSON array of strings containing only topics from the passage with no additional commentary. It successfully extracts all major topics specified in the criteria (cognitive neuroscience, literary interpretation, neural imaging, narrative fiction, theory of mind, digital humanities, computational analysis, educational policy, pedagogy, empathy development). The extraction is comprehensive and well-organized. The only minor concern is the inclusion of 'Socioeconomic disadvantage,' which appears in the passage as contextual information about where the research has implications rather than as a primary research topic. However, this is a marginal issue that does not significantly detract from an otherwise thorough and accurate extraction."
+  },
+  {
+    "output": "\n[\n  \"Organizational resistance to technological change\",\n  \"Structural perspective on resistance\",\n  \"Legacy systems replacement\",\n  \"Integrated platforms\",\n  \"Hierarchies disruption\",\n  \"Role ambiguity\",\n  \"Behavioral approach\",\n  \"Psychological factors\",\n  \"Loss aversion\",\n  \"Fear of skill obsolescence\",\n  \"Automation\",\n  \"Institutional theory\",\n  \"Organizational inertia\",\n  \"Established routines\",\n  \"Cultural norms\",\n  \"Isomorphism\",\n  \"Industry practices\",\n  \"Critical management studies\",\n  \"Worker agency\",\n  \"Managerial prerogatives\",\n  \"Labor autonomy\",\n  \"Change initiatives\",\n  \"Theoretical frameworks\"\n]\n",
+    "test_case": {
+      "prompt_inputs": {
+        "content": "The phenomenon of organizational resistance to technological change has been examined through multiple theoretical lenses. From a structural perspective, resistance emerges from disrupted hierarchies and role ambiguity when legacy systems are replaced by integrated platforms. The behavioral approach emphasizes individual psychological factors, particularly loss aversion and fear of skill obsolescence among employees facing automation. Meanwhile, institutional theory attributes resistance to organizational inertia and the entrenchment of established routines and cultural norms that have become isomorphic with industry practices. Critical management studies further highlight how resistance functions as a form of agency, where workers exercise power to contest managerial prerogatives and preserve autonomy in their labor processes. These frameworks, while addressing the same organizational phenomenon, offer distinct analytical vocabularies and causal mechanisms for understanding why change initiatives frequently encounter opposition."
+      },
+      "solution_criteria": [
+        "Extracts distinct theoretical frameworks or analytical approaches as separate topics (structural perspective, behavioral approach, institutional theory, critical management studies)",
+        "Includes the core phenomenon being analyzed (organizational resistance to technological change)",
+        "Does not conflate different theoretical perspectives into a single generic topic",
+        "Output is a valid JSON array of strings"
+      ],
+      "task_description": "Extract topics out of a passage of text from a scholarly article into a JSON array of strings",
+      "scenario": "Testing with a passage discussing a single phenomenon from multiple theoretical frameworks or perspectives to assess whether the prompt distinguishes between different analytical approaches as separate topics"
+    },
+    "score": 7,
+    "reasoning": "The solution meets all mandatory requirements: it is valid JSON containing only strings, includes no commentary, and contains only topics from the passage. It also satisfies the secondary criteria by extracting the four theoretical frameworks as distinct topics and including the core phenomenon. However, the solution significantly over-extracts by treating many supporting mechanisms and implementation details as independent topics. A more rigorous interpretation of 'topics' would focus on major analytical concepts and frameworks rather than every mentioned element. The passage discusses these mechanisms as evidence within theoretical frameworks, not as standalone topics worthy of extraction. This over-extraction reduces the practical utility of the output while technically meeting the stated criteria."
+  }
+]
